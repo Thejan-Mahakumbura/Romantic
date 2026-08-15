@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Endless Romantic Vibe | Romantic Gifts & Aesthetic Decor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* Premium Modern Romantic Color Palette & Design Tokens */
+    :root {
+      --bg-base: #FAF8F5;          /* Warm Cream Background */
+      --bg-surface: #FFFFFF;       /* Clean Card Background */
+      --primary-deep: #4A1521;     /* Elegant Burgundy Header/Text */
+      --primary-accent: #8C2D40;   /* Rich Rose Primary Action */
+      --primary-hover: #6B1D2E;    /* Dark Rose Hover State */
+      --accent-gold: #C5A059;      /* Champagne Gold Accent */
+      --accent-gold-light: #F7F3E9;/* Light Gold Tint for Boxes */
+      --amazon-orange: #E67A00;   /* Amazon CTA Color */
+      --amazon-hover: #C26700;
+      --text-main: #22181C;        /* High-contrast readable text */
+      --text-muted: #6B6265;       /* Subtitle text */
+      --border-color: #E6DDD8;     /* Subtle luxury border */
+      --shadow-sm: 0 4px 12px rgba(74, 21, 33, 0.03);
+      --shadow-md: 0 8px 24px rgba(74, 21, 33, 0.08);
+      --shadow-lg: 0 16px 32px rgba(74, 21, 33, 0.12);
+      
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Floating Heart Particles Overlay */
+    #heart-rain-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .heart-particle {
+      position: absolute;
+      top: -20px;
+      color: var(--primary-accent);
+      opacity: 0.4;
+      user-select: none;
+      will-change: transform;
+      animation: heartFall linear forwards;
+    }
+
+    @keyframes heartFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.6; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Glassmorphism Sticky Header */
+    header {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand-logo-wrapper {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-typography-logo {
+      height: 48px;
+      width: auto;
+      max-width: 360px;
+      display: block;
+    }
+
+    /* Buttons */
+    .btn-amazon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--amazon-orange) 0%, var(--amazon-hover) 100%);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(230, 122, 0, 0.25);
+    }
+
+    .btn-amazon:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(230, 122, 0, 0.35);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 70px 0 40px;
+      text-align: center;
+      background: radial-gradient(circle at center, #FFFFFF 0%, var(--bg-base) 100%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background-color: var(--accent-gold-light);
+      border: 1px solid var(--accent-gold);
+      color: var(--primary-deep);
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: 3.4rem;
+      color: var(--primary-deep);
+      margin-bottom: 18px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 30px;
+      padding: 0 10px;
+    }
+
+    /* Video Showcase Section */
+    .video-showcase-section {
+      padding: 10px 0 50px;
+    }
+
+    .video-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .video-card {
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--accent-gold);
+      background: #000;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* Three video layers for true smooth crossfade */
+    .playlist-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+      background: #000;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+      will-change: opacity;
+      transition: opacity 800ms ease-in-out;
+    }
+
+    .playlist-video.active {
+      opacity: 1;
+      z-index: 3;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .playlist-video {
+        transition: opacity 150ms linear;
+      }
+    }
+
+    /* Category & Product Section */
+    .products-section {
+      padding: 20px 0 70px;
+    }
+
+    .category-title {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      color: var(--primary-deep);
+      margin: 40px 0 25px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .category-title span {
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-gold);
+    }
+
+    .product-img-wrapper {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      background-color: #F7F3E9;
+    }
+
+    .product-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .product-info {
+      padding: 18px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--primary-deep);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 15px;
+    }
+
+    .product-price {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary-accent);
+      margin-bottom: 15px;
+    }
+
+    /* Features Section */
+    .features-section {
+      background-color: var(--bg-surface);
+      padding: 50px 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .feature-item h4 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      color: var(--primary-deep);
+      margin-bottom: 6px;
+    }
+
+    .feature-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-deep);
+      color: #FAF8F5;
+      padding: 40px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      opacity: 0.85;
+    }
+
+    /* Mobile Responsive Optimizations */
+    @media (max-width: 768px) {
+      .brand-typography-logo { height: 40px; max-width: 270px; }
+      .hero { padding: 40px 0 20px; }
+      .hero h1 { font-size: 2.3rem; }
+      .hero p { font-size: 1rem; }
+      .product-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; }
+      .product-img-wrapper { height: 150px; }
+      .features-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .brand-typography-logo { height: 34px; max-width: 210px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Heart Rain Container -->
+  <div id="heart-rain-container"></div>
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="brand-logo-wrapper">
+        <svg class="brand-typography-logo" viewBox="0 0 420 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="roseGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4A1521"/>
+              <stop offset="50%" stop-color="#8C2D40"/>
+              <stop offset="100%" stop-color="#C5A059"/>
+            </linearGradient>
+          </defs>
+          <text x="0" y="38" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="600" font-size="32" fill="url(#roseGradient)" letter-spacing="0.5">Endless</text>
+          <text x="120" y="38" font-family="'Cormorant Garamond', serif" font-weight="700" font-size="28" fill="#8C2D40" letter-spacing="2">ROMANTIC</text>
+          <text x="295" y="38" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-size="30" fill="#4A1521">Vibe</text>
+          <path d="M375 22 C375 17, 381 17, 383.5 22 C386 17, 392 17, 392 22 C392 28, 383.5 33, 383.5 35 C383.5 33, 375 28, 375 22 Z" fill="#8C2D40" opacity="0.9"/>
+        </svg>
+      </a>
+      <a href="#catalog" class="btn-amazon" style="padding: 10px 22px; font-size: 0.88rem;">Explore Collection</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">Curated Romantic Gifts</span>
+      <h1>Celebrate Your Unique Love Story</h1>
+      <p>Handpicked romantic gifts, keepsakes, and décor to make every moment memorable.</p>
+    </div>
+  </section>
+
+  <!-- Video Showcase Section -->
+  <section class="video-showcase-section">
+    <div class="container">
+      <div class="video-wrapper">
+        <div class="video-card" aria-label="Romantic video showcase">
+          <video id="playlistVideo0" class="playlist-video active"
+                 muted playsinline autoplay preload="auto"
+                 disablepictureinpicture disableremoteplayback></video>
+
+          <video id="playlistVideo1" class="playlist-video"
+                 muted playsinline preload="auto"
+                 disablepictureinpicture disableremoteplayback></video>
+
+          <video id="playlistVideo2" class="playlist-video"
+                 muted playsinline preload="auto"
+                 disablepictureinpicture disableremoteplayback></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Showcase Section -->
+  <section class="products-section" id="catalog">
+    <div class="container">
+
+      <!-- Amazon Affiliate Category 1: Couples Gifts & Apparel -->
+      <div class="category-title">
+        Couples Gifts & Apparel <span>Handpicked Romantic Collection</span>
+      </div>
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500&auto=format&fit=crop" alt="Matching Hoodies"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">Matching King & Queen Hoodies</h4>
+            <p class="product-desc">Cozy matching couple hoodies set made with ultra-soft cotton blend.</p>
+            <div class="product-price">$45.99</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE1?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&auto=format&fit=crop" alt="Magnetic Bracelets"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">Magnetic Couple Bracelets</h4>
+            <p class="product-desc">Matching distance bracelets with magnetic heart charm that connects when together.</p>
+            <div class="product-price">$16.99</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE2?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&auto=format&fit=crop" alt="Kissing Mug Set"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">Kissing Mugs Set</h4>
+            <p class="product-desc">Unique interlocking kissing face coffee mugs for morning romantic coffee.</p>
+            <div class="product-price">$24.50</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE3?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1622398925373-3f91b1e275f5?w=500&auto=format&fit=crop" alt="Matching Keychains"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">Pinky Promise Keychains</h4>
+            <p class="product-desc">Stainless steel engraved pinky promise matching keychain set.</p>
+            <div class="product-price">$12.99</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE4?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&auto=format&fit=crop" alt="Couple Jackets"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">Embroidered Anniversary Jackets</h4>
+            <p class="product-desc">Custom embroidered roman numeral anniversary jackets for couples.</p>
+            <div class="product-price">$59.90</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE5?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Amazon Affiliate Category 2: Romantic Home Decor -->
+      <div class="category-title">
+        Romantic Home Decor <span>Ambiance & Aesthetics</span>
+      </div>
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&auto=format&fit=crop" alt="Enchanted Rose Lamp"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">Enchanted Rose Glass Dome</h4>
+            <p class="product-desc">Beauty and the Beast LED glowing glass dome galaxy rose lamp.</p>
+            <div class="product-price">$29.99</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE6?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=500&auto=format&fit=crop" alt="3D Moon Lamp"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">Personalized 3D Moon Lamp</h4>
+            <p class="product-desc">Custom photo engraved 16-color touch-controlled LED moon light.</p>
+            <div class="product-price">$34.95</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE7?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop" alt="Scented Candles"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">Romantic Soy Scented Candle Set</h4>
+            <p class="product-desc">Aromatherapy luxury scented candles for date nights and relaxation.</p>
+            <div class="product-price">$21.80</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE8?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500&auto=format&fit=crop" alt="Neon Heart Sign"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">LED Neon Heart Wall Sign</h4>
+            <p class="product-desc">Warm pink LED neon sign perfect for bedroom and date night decor.</p>
+            <div class="product-price">$18.99</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE9?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=500&auto=format&fit=crop" alt="Preserved Rose Box"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">Preserved Real Rose Gift Box</h4>
+            <p class="product-desc">Eternal real rose that lasts up to 3 years in a luxury gift box.</p>
+            <div class="product-price">$39.99</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE10?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Amazon Affiliate Category 3: Memory Books & Keepsakes -->
+      <div class="category-title">
+        Memory Books & Keepsakes <span>Document Your Journey</span>
+      </div>
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&auto=format&fit=crop" alt="Our Adventure Scrapbook"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">"Our Adventure Book" Scrapbook</h4>
+            <p class="product-desc">Hardcover DIY photo album scrapbook for anniversary & travel memories.</p>
+            <div class="product-price">$19.99</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE11?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=500&auto=format&fit=crop" alt="Love Journal"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">"What I Love About You" Journal</h4>
+            <p class="product-desc">Fill-in-the-love prompt journal book to express your feelings.</p>
+            <div class="product-price">$11.80</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE12?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500&auto=format&fit=crop" alt="Couple Challenge Book"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">The Couple's Bucket List Cards</h4>
+            <p class="product-desc">100 inspiring date night ideas and challenge cards for couples.</p>
+            <div class="product-price">$15.50</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE13?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1516962215378-7fa2e137ae93?w=500&auto=format&fit=crop" alt="Love Letters Box"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">Letters to Open When... Book</h4>
+            <p class="product-desc">Paper time capsule with 12 prompts to write memorable love letters.</p>
+            <div class="product-price">$13.95</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE14?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=500&auto=format&fit=crop" alt="Hand Casting Kit"/>
+          </div>
+          <div class="product-info">
+            <h4 class="product-title">Couples Hand Casting Kit</h4>
+            <p class="product-desc">DIY 3D plaster mold keepsake kit to capture your holding hands forever.</p>
+            <div class="product-price">$38.99</div>
+            <a href="https://www.amazon.com/dp/EXAMPLE15?tag=YOUR_AFFILIATE_TAG" target="_blank" rel="nofollow" class="btn-amazon">Buy Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Features Highlight -->
+  <section class="features-section">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-item">
+          <h4>Amazon Verified Products</h4>
+          <p>Top-rated items sourced directly</p>
+        </div>
+        <div class="feature-item">
+          <h4>Curated Selections</h4>
+          <p>Handpicked for romantic vibes</p>
+        </div>
+        <div class="feature-item">
+          <h4>Fast Worldwide Shipping</h4>
+          <p>Reliable Amazon fulfillment & delivery</p>
+        </div>
+        <div class="feature-item">
+          <h4>Best Quality Guarantee</h4>
+          <p>Trusted products with user reviews</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Endless Romantic Vibe. All Rights Reserved.</p>
+      <p style="margin-top: 6px; font-size: 0.85rem;">Curated Romantic Gifts & Aesthetics</p>
+    </div>
+  </footer>
+
+  <script>
+    /* Stable 3-Video Crossfade Playlist */
+    const localVideos = [
+      "https://files.catbox.moe/lem530.mp4",
+      "https://files.catbox.moe/zc1s1d.mp4",
+      "https://files.catbox.moe/bfd2os.mp4"
+    ];
+
+    const players = [
+      document.getElementById("playlistVideo0"),
+      document.getElementById("playlistVideo1"),
+      document.getElementById("playlistVideo2")
+    ];
+
+    const CROSSFADE_SECONDS = 0.8;
+    const PRELOAD_CHECK_SECONDS = 2.5;
+
+    let currentIndex = 0;
+    let isTransitioning = false;
+    let userStarted = false;
+
+    function configurePlayer(player, url) {
+      if (!player) return;
+
+      player.muted = true;
+      player.defaultMuted = true;
+      player.volume = 0;
+      player.playsInline = true;
+
+      if (player.src !== url) {
+        player.src = url;
+      }
+    }
+
+    function startMuted(player) {
+      if (!player) return Promise.resolve(false);
+
+      player.muted = true;
+      player.defaultMuted = true;
+      player.volume = 0;
+
+      const p = player.play();
+      return p && typeof p.then === "function"
+        ? p.then(() => true).catch(() => false)
+        : Promise.resolve(true);
+    }
+
+    function nextIndex() {
+      return (currentIndex + 1) % localVideos.length;
+    }
+
+    function nextPlayer() {
+      return players[nextIndex()];
+    }
+
+    function prepareNext() {
+      const next = nextPlayer();
+      const index = nextIndex();
+
+      if (!next) return;
+
+      configurePlayer(next, localVideos[index]);
+
+      /* Ask the browser to buffer the next MP4 while the current one plays. */
+      try {
+        next.load();
+      } catch (e) {}
+    }
+
+    function switchToNext() {
+      if (isTransitioning) return;
+
+      const current = players[currentIndex];
+      const targetIndex = nextIndex();
+      const next = players[targetIndex];
+
+      if (!current || !next) return;
+
+      isTransitioning = true;
+
+      const beginTransition = () => {
+        /* Start the next video BEFORE fading the current one out. */
+        startMuted(next).then((started) => {
+          if (!started) {
+            isTransitioning = false;
+            return;
+          }
+
+          next.currentTime = 0;
+          next.classList.add("active");
+          current.classList.remove("active");
+
+          window.setTimeout(() => {
+            current.pause();
+            current.currentTime = 0;
+
+            currentIndex = targetIndex;
+            isTransitioning = false;
+
+            prepareNext();
+          }, CROSSFADE_SECONDS * 1000);
+        });
+      };
+
+      /*
+       * Wait until the next video has enough data to start.
+       * This avoids a black/frozen frame during the crossfade.
+       */
+      if (next.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+        beginTransition();
+      } else {
+        const timeout = window.setTimeout(() => {
+          next.removeEventListener("canplay", onCanPlay);
+          beginTransition();
+        }, 5000);
+
+        function onCanPlay() {
+          window.clearTimeout(timeout);
+          next.removeEventListener("canplay", onCanPlay);
+          beginTransition();
+        }
+
+        next.addEventListener("canplay", onCanPlay);
+        next.load();
+      }
+    }
+
+    function monitorCurrentVideo() {
+      const current = players[currentIndex];
+      if (!current || isTransitioning) return;
+
+      if (!Number.isFinite(current.duration) || current.duration <= 0) return;
+
+      const remaining = current.duration - current.currentTime;
+
+      /*
+       * Begin before "ended", so the next video is already playing
+       * underneath the crossfade. This removes the visible pause.
+       */
+      if (remaining <= CROSSFADE_SECONDS && remaining > 0) {
+        switchToNext();
+      }
+    }
+
+    players.forEach((player, index) => {
+      if (!player) return;
+
+      player.addEventListener("timeupdate", monitorCurrentVideo);
+
+      /* Safety fallback if timeupdate misses the final frame. */
+      player.addEventListener("ended", () => {
+        if (index === currentIndex && !isTransitioning) {
+          switchToNext();
+        }
+      });
+
+      player.addEventListener("error", () => {
+        console.warn("Video could not be loaded:", localVideos[index]);
+      });
+
+      /* Keep every video muted permanently. */
+      player.addEventListener("volumechange", () => {
+        if (!player.muted || player.volume !== 0) {
+          player.muted = true;
+          player.volume = 0;
+        }
+      });
+    });
+
+    function startPlaylist() {
+      const first = players[0];
+      if (!first || userStarted) return;
+
+      userStarted = true;
+
+      configurePlayer(first, localVideos[0]);
+
+      first.classList.add("active");
+      first.muted = true;
+      first.defaultMuted = true;
+      first.volume = 0;
+
+      startMuted(first).then((started) => {
+        if (started) {
+          prepareNext();
+          /* Also start preparing video 3 without playing it. */
+          configurePlayer(players[2], localVideos[2]);
+          try { players[2].load(); } catch (e) {}
+        } else {
+          userStarted = false;
+        }
+      });
+    }
+
+    /*
+     * Muted autoplay is requested on page load.
+     * If the browser blocks autoplay, the first user interaction
+     * starts the playlist without requiring sound.
+     */
+    window.addEventListener("load", startPlaylist, { once: true });
+
+    function unlockMutedPlayback() {
+      if (userStarted) {
+        const current = players[currentIndex];
+        if (current && current.paused) {
+          startMuted(current);
+        }
+        return;
+      }
+
+      startPlaylist();
+    }
+
+    ["pointerdown", "touchstart", "click", "keydown"].forEach((eventName) => {
+      document.addEventListener(eventName, unlockMutedPlayback, {
+        passive: true,
+        once: true
+      });
+    });
+
+    /* Floating Heart Rain Animation */
+    let currentHeartCount = 0;
+    const maxHearts = 12;
+
+    function createHeart() {
+      if (currentHeartCount >= maxHearts) return;
+
+      const container = document.getElementById('heart-rain-container');
+      if (!container) return;
+
+      const heart = document.createElement('div');
+      heart.classList.add('heart-particle');
+      
+      const hearts = ['♥', '❥', 'ෆ', '💕'];
+      heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+      
+      const duration = Math.random() * 3 + 5;
+      heart.style.left = Math.random() * 95 + 'vw';
+      heart.style.animationDuration = duration + 's';
+      heart.style.fontSize = Math.random() * 8 + 12 + 'px';
+      
+      container.appendChild(heart);
+      currentHeartCount++;
+
+      setTimeout(() => {
+        heart.remove();
+        currentHeartCount--;
+      }, duration * 1000);
+    }
+
+    setInterval(createHeart, 800);
+  </script>
+
+</body>
+</html>
