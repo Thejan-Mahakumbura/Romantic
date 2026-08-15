@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us | Endless Romantic Vibe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* Premium Modern Romantic Color Palette & Design Tokens */
+    :root {
+      --bg-base: #FAF8F5;          
+      --bg-surface: #FFFFFF;       
+      --primary-deep: #3B0E19;     
+      --primary-accent: #7A1F31;   
+      --primary-hover: #541321;    
+      --accent-gold: #B88E3E;      
+      --accent-gold-light: #F4EDE0;
+      --text-main: #1C1215;        
+      --text-muted: #5C4A50;       
+      --border-color: #D6CBC5;     
+      --shadow-sm: 0 4px 12px rgba(74, 21, 33, 0.05);
+      --shadow-md: 0 8px 24px rgba(74, 21, 33, 0.1);
+      --shadow-lg: 0 16px 32px rgba(74, 21, 33, 0.15);
+      --header-bg: rgba(255, 255, 255, 0.95);
+      --hero-bg: radial-gradient(circle at center, #FFFFFF 0%, #FAF8F5 100%);
+      
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Dark Mode Theme Overrides */
+    body.dark-mode {
+      --bg-base: #10080C;
+      --bg-surface: #1C1015;
+      --primary-deep: #FFFFFF;
+      --primary-accent: #FF7B98;
+      --primary-hover: #FF9EB3;
+      --accent-gold: #F1C40F;
+      --accent-gold-light: #2D1A23;
+      --text-main: #FFFFFF;
+      --text-muted: #C8B0BC;       
+      --border-color: #4A2B37;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.6);
+      --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.8);
+      --header-bg: rgba(28, 16, 21, 0.96);
+      --hero-bg: radial-gradient(circle at center, #1C1015 0%, #10080C 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-weight: 500;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    /* Glassmorphism Sticky Header */
+    header {
+      background-color: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand-logo-wrapper {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      max-width: 100%;
+    }
+
+    .brand-typography-logo {
+      height: 48px;
+      width: auto;
+      max-width: 100%;
+      display: block;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 10px 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary-accent);
+    }
+
+    body:not(.dark-mode) .brand-typography-logo text.logo-dark-primary { fill: #3B0E19 !important; font-weight: 800 !important; }
+    body:not(.dark-mode) .brand-typography-logo text.logo-dark-accent { fill: #7A1F31 !important; font-weight: 800 !important; }
+    body:not(.dark-mode) .brand-typography-logo path.logo-dark-heart { fill: #8C2D40 !important; opacity: 1 !important; }
+
+    body.dark-mode .brand-typography-logo text.logo-dark-primary { fill: #FFFFFF !important; }
+    body.dark-mode .brand-typography-logo text.logo-dark-accent { fill: #FF9EB3 !important; }
+    body.dark-mode .brand-typography-logo path.logo-dark-heart { fill: #FF5376 !important; }
+
+    .dark-mode-toggle-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 99999;
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 50px;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--accent-gold);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s ease;
+    }
+
+    .dark-mode-toggle-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 70px 0 40px;
+      text-align: center;
+      background: var(--hero-bg);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      background-color: var(--accent-gold-light);
+      border: 1px solid var(--accent-gold);
+      color: var(--primary-deep);
+      border-radius: 30px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      color: var(--primary-deep);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Contact Content Section */
+    .contact-section {
+      padding: 50px 0 90px;
+    }
+
+    .contact-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--accent-gold);
+      border-radius: 24px;
+      padding: 45px 40px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-card h2 {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      color: var(--primary-deep);
+      margin-bottom: 16px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .contact-card > p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 35px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    /* Action Wrapper: Image on Left, Button on Right */
+    .contact-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 30px;
+    }
+
+    .page-avatar-box {
+      width: 90px;
+      height: 90px;
+      min-width: 90px;
+      min-height: 90px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent-gold);
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-gold-light);
+    }
+
+    .page-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fb-connect-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background-color: #1877F2;
+      color: #FFFFFF;
+      padding: 16px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(24, 119, 242, 0.3);
+      transition: all 0.3s ease;
+      flex-grow: 1;
+      max-width: 450px;
+      text-align: center;
+    }
+
+    .fb-connect-btn:hover {
+      background-color: #145dbf;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(24, 119, 242, 0.4);
+    }
+
+    .fb-icon {
+      width: 22px;
+      height: 22px;
+      fill: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #1A050B;
+      color: #FAF8F5;
+      padding: 40px 0;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    footer p {
+      opacity: 0.9;
+    }
+
+    /* Fully Responsive Media Queries for All Devices */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 16px;
+      }
+      .contact-card {
+        padding: 30px 20px;
+        border-radius: 20px;
+      }
+      .contact-card h2 {
+        font-size: 1.8rem;
+      }
+      .contact-action-row {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+      .page-avatar-box {
+        width: 80px;
+        height: 80px;
+        min-width: 80px;
+        min-height: 80px;
+        margin: 0 auto;
+      }
+      .fb-connect-btn {
+        width: 100%;
+        max-width: 100%;
+        padding: 14px 20px;
+        font-size: 1rem;
+      }
+      .dark-mode-toggle-btn {
+        bottom: 20px;
+        right: 20px;
+        height: 42px;
+        padding: 0 14px;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 50px 0 30px;
+      }
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+      .nav-list {
+        gap: 16px;
+      }
+      .nav-link {
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+
+  <button id="darkModeToggle" class="dark-mode-toggle-btn" aria-label="Toggle Dark Mode">
+    <span class="toggle-icon">🌙</span>
+    <span class="toggle-text">Dark Mode</span>
+  </button>
+
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo-wrapper">
+        <svg class="brand-typography-logo" viewBox="0 0 420 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="roseGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3B0E19"/>
+              <stop offset="50%" stop-color="#7A1F31"/>
+              <stop offset="100%" stop-color="#B88E3E"/>
+            </linearGradient>
+          </defs>
+          <text class="logo-dark-primary" x="0" y="38" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="32" fill="url(#roseGradient)" letter-spacing="0.5">Endless</text>
+          <text class="logo-dark-accent" x="120" y="38" font-family="'Cormorant Garamond', serif" font-weight="700" font-size="28" fill="#7A1F31" letter-spacing="2">ROMANTIC</text>
+          <text class="logo-dark-primary" x="295" y="38" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="30" fill="#3B0E19">Vibe</text>
+          <path class="logo-dark-heart" d="M375 22 C375 17, 381 17, 383.5 22 C386 17, 392 17, 392 22 C392 28, 383.5 33, 383.5 35 C383.5 33, 375 28, 375 22 Z" fill="#7A1F31" opacity="0.9"/>
+        </svg>
+      </a>
+
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link active">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">Get in Touch</span>
+      <h1>Contact Endless Romantic Vibe</h1>
+      <p>We would love to hear from you. Reach out to us for any questions or special requests.</p>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-card">
+        <h2>Let's Connect on Facebook</h2>
+        <p>Have questions about our romantic gifts or need help finding the perfect aesthetic surprise? Feel free to drop us a message directly through our official Facebook page. We're always here to help!</p>
+        
+        <div class="contact-action-row">
+          <div class="page-avatar-box">
+            <img src="https://files.catbox.moe/5c875v.jpeg" alt="Endless Romantic Vibe Facebook Page" loading="lazy"/>
+          </div>
+
+          <a href="https://www.facebook.com/EndlessRomanticVibe" target="_blank" rel="noopener noreferrer" class="fb-connect-btn">
+            <svg class="fb-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            Visit Our Facebook Page
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Endless Romantic Vibe. All Rights Reserved.</p>
+      <p style="margin-top: 6px; font-size: 0.88rem;">Curated Romantic Gifts & Aesthetics</p>
+    </div>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById('darkModeToggle');
+    const toggleIcon = toggleBtn.querySelector('.toggle-icon');
+    const toggleText = toggleBtn.querySelector('.toggle-text');
+
+    function updateToggleButton() {
+      if (document.body.classList.contains('dark-mode')) {
+        toggleIcon.innerText = '☀️';
+        if (toggleText) toggleText.innerText = 'Light Mode';
+      } else {
+        toggleIcon.innerText = '🌙';
+        if (toggleText) toggleText.innerText = 'Dark Mode';
+      }
+    }
+
+    updateToggleButton();
+
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      if (document.body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+      } else {
+        localStorage.setItem('theme', 'light');
+      }
+      updateToggleButton();
+    });
+  </script>
+
+</body>
+</html>
