@@ -702,7 +702,7 @@
   <!-- Navigation Header -->
   <header>
     <div class="container nav-container">
-      <a href="#" class="brand-logo-wrapper">
+      <a href="index.html" class="brand-logo-wrapper">
         <svg class="brand-typography-logo" viewBox="0 0 420 55" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="roseGradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -718,11 +718,11 @@
         </svg>
       </a>
 
-      <!-- Updated Main Navigation Menu -->
+      <!-- Updated Main Navigation Menu with Page Links -->
       <nav class="main-nav">
         <ul class="nav-list">
           <li class="nav-item">
-            <a href="#" class="nav-link">Home</a>
+            <a href="index.html" class="nav-link">Home</a>
           </li>
           <li class="nav-item" id="categories-nav-item">
             <a href="#catalog" class="nav-link">
@@ -738,13 +738,13 @@
             </ul>
           </li>
           <li class="nav-item">
-            <a href="#about-us" class="nav-link">About Us</a>
+            <a href="about.html" class="nav-link">About Us</a>
           </li>
           <li class="nav-item">
-            <a href="#footer-contact" class="nav-link">Contact Us</a>
+            <a href="contact.html" class="nav-link">Contact Us</a>
           </li>
           <li class="nav-item">
-            <a href="#footer-privacy" class="nav-link">Privacy Policy</a>
+            <a href="privacy.html" class="nav-link">Privacy Policy</a>
           </li>
         </ul>
       </nav>
@@ -1199,9 +1199,9 @@
       <p>&copy; 2026 Endless Romantic Vibe. All Rights Reserved.</p>
       <p style="margin-top: 6px; font-size: 0.88rem;">Curated Romantic Gifts & Aesthetics</p>
       <div style="margin-top: 15px; display: flex; justify-content: center; gap: 20px; font-size: 0.85rem;" id="footer-contact">
-        <a href="#about-us" style="color: #FAF8F5; text-decoration: none;">About Us</a>
+        <a href="about.html" style="color: #FAF8F5; text-decoration: none;">About Us</a>
         <a href="mailto:contact@endlessromanticvibe.com" style="color: #FAF8F5; text-decoration: none;">Contact Us</a>
-        <a href="#" id="footer-privacy" style="color: #FAF8F5; text-decoration: none;">Privacy Policy</a>
+        <a href="privacy.html" id="footer-privacy" style="color: #FAF8F5; text-decoration: none;">Privacy Policy</a>
       </div>
     </div>
   </footer>
